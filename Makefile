@@ -1,12 +1,13 @@
 BSD_INSTALL_LIB?=	install -s -m 444
 MKDIR?=	mkdir -p
+PKG_CONFIG?=pkg-config
 
-GST_CFLAGS!=	pkg-config --cflags gstreamer-plugins-base-1.0 gstreamer-audio-1.0
-GST_LIBS!=	pkg-config --libs gstreamer-plugins-base-1.0 gstreamer-audio-1.0
-GST_PLUGINDIR!=	pkg-config --variable=pluginsdir gstreamer-plugins-base-1.0
+GST_CFLAGS!=	${PKG_CONFIG} --cflags gstreamer-plugins-base-1.0 gstreamer-audio-1.0
+GST_LIBS!=	${PKG_CONFIG} --libs gstreamer-plugins-base-1.0 gstreamer-audio-1.0
+GST_PLUGINDIR!=	${PKG_CONFIG} --variable=pluginsdir gstreamer-plugins-base-1.0
 
-SNDIO_CFLAGS!=	pkg-config --cflags sndio
-SNDIO_LIBS!=	pkg-config --libs sndio
+SNDIO_CFLAGS!=	${PKG_CONFIG} --cflags sndio
+SNDIO_LIBS!=	${PKG_CONFIG} --libs sndio
 
 CFLAGS+=	-DHAVE_CONFIG_H -fPIC ${GST_CFLAGS} ${SNDIO_CFLAGS}
 
